@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards · Estudio Simple</title>
+    
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+      <rect width='64' height='64' rx='12' fill='%23f5f0e1' stroke='%23d6c7a8' stroke-width='2'/>
+      <text x='32' y='44' font-size='32' text-anchor='middle' fill='%235b4e3c' font-family='Georgia, serif' font-weight='bold'>🃏</text>
+    </svg>">
+    
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Zona de estudio -->
+        <div id="studyArea">
+            <div class="card" id="flashcard">
+                <div id="cardTitle" class="card-title"></div>
+                <img id="cardImage" class="card-image hidden" src="" alt="Imagen de la tarjeta">
+                <div id="cardQuestion" class="card-question"></div>
+                <div id="cardAnswer" class="card-answer hidden"></div>
+            </div>
+
+            <div class="btn-group" id="actionButtons">
+                <button class="btn" id="btnVoltear"><span>🔄</span> Voltear</button>
+                <button class="btn btn-bien hidden" id="btnBien"><span>✅</span> Bien</button>
+                <button class="btn btn-mal hidden" id="btnMal"><span>❌</span> Mal</button>
+                <button class="btn btn-saltear" id="btnSaltear"><span>⏩</span> Saltear</button>
+            </div>
+            <div id="noCardsMessage" class="hidden" style="text-align:center; color:#8b7d6b;">No hay tarjetas todavía. Creá una en el panel de administración.</div>
+        </div>
+
+        <!-- Toggle administración -->
+        <button class="admin-toggle" id="toggleAdmin">⚙️ Administrar tarjetas</button>
+
+        <!-- Panel de administración (oculto por defecto) -->
+        <div id="adminPanel" class="admin-panel hidden">
+            <h3 style="color:#5b4e3c;">Gestión de Tarjetas</h3>
+            <div>
+                <label>Buscar/Editar tarjeta existente:</label>
+                <ul class="admin-list" id="cardList"></ul>
+            </div>
+            <hr>
+            <div style="display:flex; flex-direction:column; gap:0.8rem;">
+                <input type="text" id="editTitle" placeholder="Título (ej: Capitales)">
+                <input type="text" id="editQuestion" placeholder="Pregunta (ej: ¿Capital de Francia?)">
+                <input type="text" id="editImage" placeholder="URL de imagen (opcional)">
+                <textarea id="editAnswer" rows="2" placeholder="Respuesta o explicación..." style="resize:vertical;"></textarea>
+                <input type="hidden" id="editId" value="">
+                <div style="display:flex; gap:0.8rem;">
+                    <button class="btn" id="btnSaveCard">💾 Guardar</button>
+                    <button class="btn" id="btnNewCard">➕ Nueva</button>
+                </div>
+            </div>
+            <hr>
+            <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
+                <button class="btn" id="btnExport">📤 Exportar JSON</button>
+                <button class="btn" id="btnImport">📥 Importar JSON</button>
+                <input type="file" id="importFile" accept=".json" style="display:none;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
